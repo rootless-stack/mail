@@ -64,7 +64,7 @@ jobs:
     uses: rootless-stack/.github/.github/workflows/promote-image.yml@main
     with:
       image: ${{ matrix.image }}
-      tag: alpine3.24
+      tag: alpine3.25
       resign: ${{ inputs.resign || false }}
     secrets:
       COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}

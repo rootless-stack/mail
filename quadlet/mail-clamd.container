@@ -4,7 +4,7 @@ PartOf=mail.service
 Before=mail.service
 
 [Container]
-Image=ghcr.io/rootless-stack/clamd:alpine3.24
+Image=ghcr.io/rootless-stack/clamd:alpine3.25
 ContainerName=mail-clamd
 # Signed by rootless-stack; `podman auto-update` pulls a newer one, checked
 # against ~/.config/containers/policy.json, and rolls back if it fails.
