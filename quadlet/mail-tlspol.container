@@ -4,7 +4,7 @@ PartOf=mail.service
 Before=mail.service
 
 [Container]
-Image=docker.io/zuplu/postfix-tlspol:v1.14@sha256:d3f57defe45e32bebf432c5560d080af884d427e93ab53cbee49fbb28be21d5a
+Image=docker.io/zuplu/postfix-tlspol:v1.16@sha256:d5c27c6581df47ad369c7bb1931e28b7ff59fc2c353595e21fcd26d32a587a55
 ContainerName=mail-tlspol
 # The binary alone: the image's entrypoint would also start a bundled
 # resolver next to the host's.
