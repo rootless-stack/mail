@@ -2,7 +2,8 @@ FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e31154951
 
 COPY --from=ghcr.io/astral-sh/uv:0.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af /uv /uvx /bin/
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
     clamav \
     clamav-daemon \
     clamav-libunrar \

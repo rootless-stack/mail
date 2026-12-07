@@ -3,7 +3,7 @@ FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e31154951
 # postfwd: the daily outbound cap in front of postfix's submission and
 # Sieve listeners (config/postfwd/postfwd.cf).  Alpine's
 # package, run as its `postfwd` user (100:101, Pattern A).
-RUN apk add --no-cache postfwd tzdata
+RUN apk upgrade --no-cache && apk add --no-cache postfwd tzdata
 COPY postfwd-health /usr/local/bin/postfwd-health
 
 USER postfwd
