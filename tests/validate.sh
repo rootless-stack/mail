@@ -48,6 +48,8 @@ case $image in
         check "$ref" sh /stack/tests/postfix.sh ;;
     dovecot)
         ids vmail 5000:5000
+        ids dovecot 90:101
+        ids dovenull 91:102
         render
         check "$ref" sh /stack/tests/dovecot.sh ;;
     rspamd)
