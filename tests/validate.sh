@@ -30,21 +30,37 @@ check() {
         -v "$stack:/stack:ro" -v "$work:/work:ro" "$@"
 }
 
+# The service user's numeric ids: from the quadlet's keep-id when it has one,
+# else what the image's host mounts assume (postfix's spool, dovecot's vmail).
+ids() {  # <user> <default uid:gid> [<group>:<gid> ...]
+    user=$1 want=$2
+    shift 2
+    keep=$(sed -n 's/^UserNS=keep-id:uid=\([0-9]*\),gid=\([0-9]*\).*/\1:\2/p' \
+        "$stack/quadlet/mail-$image.container")
+    want=${keep:-$want}
+    check "$ref" sh /stack/tests/ids.sh "$user" "${want%:*}" "${want#*:}" "$@"
+}
+
 case $image in
     postfix)
+        ids postfix 100:101 postdrop:102
         render
         check "$ref" sh /stack/tests/postfix.sh ;;
     dovecot)
+        ids vmail 5000:5000
         render
         check "$ref" sh /stack/tests/dovecot.sh ;;
     rspamd)
+        ids rspamd 100:101
         render
         # configtest resolves the upstreams it names; the stack's network
         # does that at runtime.
         check --user root --add-host redis:127.0.0.1 --add-host clamd:127.0.0.1 "$ref" sh /stack/tests/rspamd.sh ;;
     clamd)
+        ids clamav 100:101
         check "$ref" sh /stack/tests/clamd.sh ;;
     postfwd)
+        ids postfwd 100:101
         check "$ref" sh /stack/tests/postfwd.sh ;;
     *)
         echo "no checks for $image" >&2
