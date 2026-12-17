@@ -2,7 +2,7 @@
 set -e
 
 # /var/spool/postfix is a host bind-mount.  In rootless podman, files
-# created by in-container postfix-user (UID 100) and in-container root
+# created by in-container postfix-user (UID 1000) and in-container root
 # (UID 0) map to *different* host UIDs (a subuid vs. mail-svc), so
 # perms drift across container restarts and `postfix check` fails with
 # "Permission denied" on subdirs whose owner the new container can't

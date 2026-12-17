@@ -2,10 +2,10 @@ FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e31154951
 
 COPY --from=ghcr.io/astral-sh/uv:0.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af /uv /uvx /bin/
 
-# Fix the uid/gid (100:101) before any package can claim them: Alpine hands
-# out system ids sequentially, so package-set changes shift them otherwise.
-RUN addgroup -S -g 101 clamav && \
-    adduser -S -u 100 -G clamav -H -h /var/lib/clamav -s /sbin/nologin clamav
+# Fix the uid/gid (1000:1000, outside Alpine's <1000 system range) before any
+# package can claim or shift them.
+RUN addgroup -g 1000 clamav && \
+    adduser -u 1000 -G clamav -H -D -h /var/lib/clamav -s /sbin/nologin clamav
 
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
@@ -36,7 +36,7 @@ USER clamav
 # PYTHONHASHSEED fixes the order of set constants, so a rebuild hashes
 # the same (image-content-hash.sh).
 # Per RUN, never ENV: the services keep hash randomization at runtime.
-RUN --mount=type=cache,id=uv-clamd,target=/tmp/uv-cache,uid=100,gid=101 \
+RUN --mount=type=cache,id=uv-clamd,target=/tmp/uv-cache,uid=1000,gid=1000 \
     HOME=/tmp UV_CACHE_DIR=/tmp/uv-cache UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 SOURCE_DATE_EPOCH=0 PYTHONHASHSEED=0 \
     uv sync --frozen --no-dev --no-install-project

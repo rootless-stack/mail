@@ -9,8 +9,8 @@ ContainerName=mail-clamd
 # Signed by rootless-stack; `podman auto-update` pulls a newer one, checked
 # against ~/.config/containers/policy.json, and rolls back if it fails.
 AutoUpdate=registry
-# Alpine's clamav user (100:101) is mail-svc on the host.
-UserNS=keep-id:uid=100,gid=101
+# clamav user (1000:1000) is mail-svc on the host.
+UserNS=keep-id:uid=1000,gid=1000
 DropCapability=ALL
 NoNewPrivileges=true
 SeccompProfile=/etc/containers/seccomp/rootless-stack.json

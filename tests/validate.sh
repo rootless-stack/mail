@@ -43,26 +43,26 @@ ids() {  # <user> <default uid:gid> [<group>:<gid> ...]
 
 case $image in
     postfix)
-        ids postfix 100:101 postdrop:102
+        ids postfix 1000:1000 postdrop:1001
         render
         check "$ref" sh /stack/tests/postfix.sh ;;
     dovecot)
         ids vmail 5000:5000
-        ids dovecot 90:101
-        ids dovenull 91:102
+        ids dovecot 1002:1002
+        ids dovenull 1003:1003
         render
         check "$ref" sh /stack/tests/dovecot.sh ;;
     rspamd)
-        ids rspamd 100:101
+        ids rspamd 1000:1000
         render
         # configtest resolves the upstreams it names; the stack's network
         # does that at runtime.
         check --user root --add-host redis:127.0.0.1 --add-host clamd:127.0.0.1 "$ref" sh /stack/tests/rspamd.sh ;;
     clamd)
-        ids clamav 100:101
+        ids clamav 1000:1000
         check "$ref" sh /stack/tests/clamd.sh ;;
     postfwd)
-        ids postfwd 100:101
+        ids postfwd 1000:1000
         check "$ref" sh /stack/tests/postfwd.sh ;;
     *)
         echo "no checks for $image" >&2

@@ -1,12 +1,12 @@
 # /etc/tmpfiles.d/rootless-ipc-mail.conf, rendered by render.py.
 # The mail stack's socket directories, and its access to lldap.
 #
-# Containers that drop to an unprivileged uid inside (postfix 100,
-# dovecot 90, vmail 5000) reach these directories as that uid's mapped
+# Containers that drop to an unprivileged uid inside (postfix 1000,
+# dovecot 1002, vmail 5000) reach these directories as that uid's mapped
 # host uid, so each grant names it.  Grants on other stacks' directories
 # are appended (a+): removing this file and rebooting revokes them.
-{% set postfix = 'mail-svc' | subuid(100) %}
-{% set dovecot = 'mail-svc' | subuid(90) %}
+{% set postfix = 'mail-svc' | subuid(1000) %}
+{% set dovecot = 'mail-svc' | subuid(1002) %}
 {% set vmail = 'mail-svc' | subuid(5000) %}
 
 # LMTP, SASL, tlspol and postfwd sockets: dovecot, tlspol and postfwd bind
