@@ -12,6 +12,8 @@ Entrypoint=/usr/bin/postfix-tlspol
 Exec=-config /etc/postfix-tlspol/config.yaml
 # The image's user (1000) is mail-svc, the owner of /run/rootless-ipc/mail.
 UserNS=keep-id:uid=1000,gid=1000
+User=1000
+Group=1000
 DropCapability=ALL
 NoNewPrivileges=true
 SeccompProfile=/etc/containers/seccomp/rootless-stack.json
