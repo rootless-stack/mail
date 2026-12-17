@@ -49,5 +49,11 @@ postconf -M | awk '$1 ~ "/" {split($1, a, "/"); print "/var/spool/postfix/pid/" 
 # empty), and the image's /etc/postfix is read-only.
 chown postfix /var/lib/postfix
 
+# Queue files and their hash subdirs (defer/5, ...) keep the owner they were
+# created with; heal any left behind by an earlier postfix uid.
+for d in active incoming defer deferred hold saved corrupt bounce trace flush private; do
+    chown -R postfix:root "/var/spool/postfix/$d"
+done
+
 # Start postfix in foreground
 exec postfix start-fg
