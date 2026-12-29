@@ -1,0 +1,28 @@
+# Weekly GHCR cleanup for postfix, dovecot, rspamd, postfwd, and clamd:
+# prunes old build caches, private candidates, and superseded published
+# staging/untagged manifests while preserving all live tags, multi-arch
+# children, and Cosign signatures/referrers.
+name: cleanup
+
+on:
+  schedule:
+    - cron: "47 5 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Log what would be deleted without deleting anything
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    uses: rootless-stack/.github/.github/workflows/cleanup-registry.yml@main
+    with:
+      images: '["postfix","dovecot","rspamd","postfwd","clamd"]'
+      dry_run: ${{ inputs.dry_run || false }}
+    permissions:
+      contents: read
+      packages: write
